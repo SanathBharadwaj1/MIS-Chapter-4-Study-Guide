@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIS Extra Credit – Chapter 4: Disruptive Technologies</title>
+  <style>
+    :root {
+      --bg: #eaf8f7;
+      --card: rgba(255,255,255,0.9);
+      --text: #163331;
+      --muted: #55706d;
+      --line: rgba(16, 132, 123, 0.14);
+      --primary: #10847b;
+      --primary-dark: #0d5c56;
+      --accent: #bfeee8;
+      --shadow: 0 18px 40px rgba(13, 92, 86, 0.10);
+      --radius: 22px;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(191, 238, 232, 0.9), transparent 30%),
+        radial-gradient(circle at top right, rgba(16, 132, 123, 0.10), transparent 25%),
+        linear-gradient(180deg, #fbfffe 0%, var(--bg) 50%, #e0f3f0 100%);
+      line-height: 1.65;
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(251, 255, 254, 0.84);
+      border-bottom: 1px solid rgba(16, 132, 123, 0.10);
+    }
+
+    .topbar-inner {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), #34b7aa);
+      color: white;
+      box-shadow: 0 10px 24px rgba(16, 132, 123, 0.24);
+      font-size: 0.95rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(16, 132, 123, 0.08);
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      padding: 56px 0 28px;
+    }
+
+    .hero-wrap {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .hero-card,
+    .side-card,
+    .section-card,
+    .quiz-card,
+    .source-card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.55);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      backdrop-filter: blur(14px);
+    }
+
+    .hero-card {
+      padding: 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -30px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(191, 238, 232, 0.95), rgba(191, 238, 232, 0));
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(16, 132, 123, 0.10);
+      color: var(--primary-dark);
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      max-width: 760px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 760px;
+      margin: 16px 0 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .btn {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-weight: 800;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #34b7aa);
+      color: white;
+      box-shadow: 0 10px 24px rgba(16, 132, 123, 0.22);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.78);
+      color: var(--primary-dark);
+      border: 1px solid var(--line);
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .side-card {
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+
+    .mini-stat {
+      padding: 16px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(244,254,252,0.78));
+      border: 1px solid var(--line);
+    }
+
+    .mini-stat .label {
+      color: var(--muted);
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+    }
+
+    .mini-stat .value {
+      margin-top: 6px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    main {
+      padding: 8px 0 56px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    .section-card,
+    .quiz-card,
+    .source-card {
+      padding: 28px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+      color: var(--primary-dark);
+    }
+
+    .section-intro {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .overview-grid,
+    .term-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .overview-item,
+    .term {
+      background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(244,254,252,0.82));
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .term::before,
+    .overview-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary), #7cd7cd);
+    }
+
+    .overview-item strong,
+    .term strong {
+      display: block;
+      color: var(--primary-dark);
+      font-size: 1.04rem;
+      margin-bottom: 8px;
+    }
+
+    .highlight {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(16, 132, 123, 0.11), rgba(191, 238, 232, 0.35));
+      border: 1px solid rgba(16, 132, 123, 0.16);
+      font-weight: 700;
+    }
+
+    .quiz-list {
+      display: grid;
+      gap: 18px;
+    }
+
+    .quiz-question {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(241,252,250,0.78));
+    }
+
+    .quiz-question .scenario {
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .quiz-question strong {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--text);
+      font-size: 1.02rem;
+    }
+
+    .quiz-question ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    .quiz-question li { margin-bottom: 6px; }
+
+    .answer {
+      margin-top: 12px;
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(20, 106, 63, 0.10);
+      color: #176540;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .explanation {
+      margin-top: 10px;
+      color: var(--muted);
+    }
+
+    .source-list {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .source-list li { margin-bottom: 8px; }
+
+    @media (max-width: 900px) {
+      .hero-wrap,
+      .overview-grid,
+      .term-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero-card,
+      .section-card,
+      .quiz-card,
+      .source-card,
+      .side-card {
+        padding: 22px;
+      }
+
+      .nav-links a {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">MIS</div>
+        <div>Chapter 4 Study Guide</div>
+      </div>
+      <div class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#vocabulary">Vocabulary</a>
+        <a href="#connections">Why It Matters</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#sources">Sources</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="container hero-wrap">
+      <div class="hero-card">
+        <div class="eyebrow">Chapter 4 • Disruptive Technologies</div>
+        <h1>Learn how disruptive innovations reshape industries, why incumbents miss them, and how firms can respond before it is too late.</h1>
+        <p>
+          This chapter focuses on disruptive versus sustaining innovation, enabling technologies, innovative business models,
+          coherent value networks, why big firms fail, Netflix versus Blockbuster, the long tail, and how firms can improve their radar.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#vocabulary">Review Concepts</a>
+          <a class="btn btn-secondary" href="#quiz">Take Practice Quiz</a>
+        </div>
+      </div>
+
+      <aside class="side-card">
+        <div class="mini-stat">
+          <div class="label">Main Idea</div>
+          <div class="value">Starts weak, ends up reshaping the market</div>
+        </div>
+        <div class="mini-stat">
+          <div class="label">Big Risk</div>
+          <div class="value">Incumbents focus too hard on current customers</div>
+        </div>
+        <div class="mini-stat">
+          <div class="label">Best Reminder</div>
+          <div class="value">Good enough can beat premium over time</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <main>
+    <div class="container grid">
+      <section class="section-card" id="overview">
+        <h2>Chapter Overview</h2>
+        <p class="section-intro">
+          Chapter 4 explains what makes an innovation truly disruptive instead of just impressive or incremental. The main idea is that disruptive technologies often begin with attributes that established customers do not value, but over time they improve enough to invade established markets.
+        </p>
+        <div class="overview-grid">
+          <div class="overview-item">
+            <strong>Disruptive vs. Sustaining Innovation</strong>
+            Sustaining innovation improves what already exists, while disruptive innovation changes the basis of competition and can overturn leaders.
+          </div>
+          <div class="overview-item">
+            <strong>Enabling Technologies</strong>
+            Successful disruptive technologies often make something cheaper, simpler, or more accessible to a wider population.
+          </div>
+          <div class="overview-item">
+            <strong>Why Big Firms Fail</strong>
+            Incumbents often ignore disruptions because early customers care about different features than their current best customers do.
+          </div>
+          <div class="overview-item">
+            <strong>Response Strategies</strong>
+            Firms can improve their radar by talking across teams, monitoring experimental edges, and moving before the disruption becomes good enough for the mainstream market.
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card" id="vocabulary">
+        <h2>Vocabulary and Key Concepts</h2>
+        <p class="section-intro">These are the Chapter 4 ideas most likely to show up in scenario-based questions.</p>
+
+        <div class="term-grid">
+          <div class="term">
+            <strong>Disruptive Innovation</strong>
+            A radically new way of doing something that disrupts an existing market. It often begins with weaker traditional performance but improves over time and eventually challenges established firms.
+          </div>
+          <div class="term">
+            <strong>Sustaining Innovation</strong>
+            An improvement that makes existing products better for current customers without fundamentally changing the market.
+          </div>
+          <div class="term">
+            <strong>Technology Price Elasticity</strong>
+            The idea that falling technology prices can dramatically expand adoption and act as a giant-killer by making new options affordable to many more people.
+          </div>
+          <div class="term">
+            <strong>Market Shock</strong>
+            A sudden change in an industry caused by a new technology or business model that forces firms to rethink how they compete.
+          </div>
+          <div class="term">
+            <strong>Enabling Technology</strong>
+            A technology that makes a product or service affordable and accessible to a wider population. The slides use NVIDIA GPUs enabling GenAI as an example.
+          </div>
+          <div class="term">
+            <strong>Innovative Business Model</strong>
+            A new way of creating and capturing value that often appeals to customers who were not well served by the existing market.
+          </div>
+          <div class="term">
+            <strong>Coherent Value Network</strong>
+            A situation in which suppliers, distributors, and customers are all better off when the disruptive technology succeeds.
+          </div>
+          <div class="term">
+            <strong>Long Tail</strong>
+            The idea that digital businesses can profit from offering a very large selection, including many niche products that physical stores might never carry.
+          </div>
+          <div class="term">
+            <strong>Incumbent Firm</strong>
+            An established company already leading or competing in a market before a disruption appears.
+          </div>
+          <div class="term">
+            <strong>Early Entry into Digital Delivery</strong>
+            Moving into a new digital model before rivals and building experience, customer habits, and execution strength ahead of others.
+          </div>
+          <div class="term">
+            <strong>Customer Experience</strong>
+            The overall experience a customer has with a product or service. The slides note that brands are built through customer experience.
+          </div>
+          <div class="term">
+            <strong>Improve Your Radar</strong>
+            A management idea from the slides meaning firms should look beyond short-term customer requests and profits, increase conversations with researchers and venture capitalists, and rotate staff to catch important future trends earlier.
+          </div>
+        </div>
+
+        <div class="highlight">
+          Quick exam shortcut: disruptive innovations usually do not win at first by being better on the old performance measures. They win because they are cheaper, simpler, more accessible, or attractive to a new group of users, and then improve over time.
+        </div>
+      </section>
+
+      <section class="section-card" id="connections">
+        <h2>Why These Ideas Matter</h2>
+        <p>
+          This chapter matters because strong brands and current profits do not automatically protect firms from disruption. A company can be large, profitable, and well known, but still lose if it focuses too much on serving current customers while ignoring new technologies that appeal to different needs.
+        </p>
+        <p>
+          It also shows that disruption is not only about inventing a cool technology. A disruptive success usually needs an enabling technology, a workable business model, and a value network that helps suppliers, distributors, and customers benefit as the new approach grows.
+        </p>
+      </section>
+
+      <section class="quiz-card" id="quiz">
+        <h2>Chapter 4 Practice Quiz</h2>
+        <div class="quiz-list">
+          <div class="quiz-question">
+            <div class="scenario">A company that sells high-end cameras ignores early phone cameras because the photos look terrible compared with its own products. A few years later, phone cameras improve enough for most casual users, and many people stop buying separate cameras altogether. The camera company then realizes too late that its biggest market has shrunk.</div>
+            <strong>1. Which concept BEST explains what happened in this scenario?</strong>
+            <ul>
+              <li>A. Sustaining innovation</li>
+              <li>B. Disruptive innovation</li>
+              <li>C. Backward compatibility</li>
+              <li>D. Vertical integration</li>
+            </ul>
+            <div class="answer">Correct Answer: B</div>
+            <div class="explanation">Explanation: The new technology started out worse on traditional performance but improved enough over time to invade the mainstream market, which is the core pattern of disruptive innovation. Sustaining innovation would simply improve the existing camera product line for current users. Backward compatibility and vertical integration are unrelated to the story. The market shift described matches the analog-to-digital examples from the slides.</div>
+          </div>
+
+          <div class="quiz-question">
+            <div class="scenario">A software firm keeps adding new premium features to satisfy its most demanding business customers. Meanwhile, a smaller startup offers a much simpler version that is cheap, easy to use, and good enough for small businesses that never bought the premium tool in the first place. Over time, the startup improves and begins taking larger customers too.</div>
+            <strong>2. Why is the startup’s product MOST likely to be considered disruptive rather than sustaining?</strong>
+            <ul>
+              <li>A. It begins by serving users the incumbent is not focused on</li>
+              <li>B. It is priced higher than the incumbent’s product</li>
+              <li>C. It depends on existing customers asking for upgrades</li>
+              <li>D. It improves the incumbent’s current offering directly</li>
+            </ul>
+            <div class="answer">Correct Answer: A</div>
+            <div class="explanation">Explanation: The startup first appeals to customers the incumbent is not prioritizing, then improves and moves upward into the established market, which is classic disruption. Choice B is not supported by the scenario. Choice C actually describes sustaining innovation, since current customers often drive sustaining improvements. Choice D would help the incumbent rather than disrupt it.</div>
+          </div>
+
+          <div class="quiz-question">
+            <div class="scenario">A new AI tool becomes widely adopted because a drop in computing costs makes it affordable for students, small businesses, and everyday users who never could have paid for older high-end systems. Adoption grows quickly once the tool becomes cheap enough and easy enough for a large new audience to use.</div>
+            <strong>3. Which idea from the chapter BEST explains why this technology spread so quickly?</strong>
+            <ul>
+              <li>A. Channel dominance</li>
+              <li>B. Technology price elasticity</li>
+              <li>C. Switching costs</li>
+              <li>D. Product scarcity</li>
+            </ul>
+            <div class="answer">Correct Answer: B</div>
+            <div class="explanation">Explanation: The scenario stresses that lower cost dramatically expanded who could adopt the technology, which matches the chapter’s point that technology price elasticity can be a giant-killer. Channel dominance is about control over distribution, not falling prices. Switching costs are about the difficulty of moving away from an old product. Product scarcity is the opposite of what is happening here.</div>
+          </div>
+
+          <div class="quiz-question">
+            <div class="scenario">A startup offers a cheaper ride service through an app. The service attracts customers who avoided traditional taxis because they thought taxis were too expensive or inconvenient. Drivers also join because the app gives them access to more riders and flexible work opportunities.</div>
+            <strong>4. Which pair of ideas BEST explains why this disruption has a chance to succeed?</strong>
+            <ul>
+              <li>A. A coherent value network and an innovative business model</li>
+              <li>B. A weak value chain and a strong regulatory barrier</li>
+              <li>C. A sustaining product upgrade and a premium pricing plan</li>
+              <li>D. A brand loyalty program and backward compatibility</li>
+            </ul>
+            <div class="answer">Correct Answer: A</div>
+            <div class="explanation">Explanation: The service appeals to new or low-end customers through a new business model, and both drivers and riders benefit if the system grows, which is a coherent value network. The other choices either add unrelated concepts or describe patterns that do not fit the scenario. The chapter specifically highlights innovative business models and coherent value networks as keys to disruptive success.</div>
+          </div>
+
+          <div class="quiz-question">
+            <div class="scenario">A large video rental chain has strong brand awareness and many store locations. However, it stays focused on the store model while a rival moves early into digital delivery, builds experience with streaming, and gives customers a more convenient way to watch content. Eventually the rival becomes the segment leader.</div>
+            <strong>5. Which factor MOST directly explains why the established chain lost its position?</strong>
+            <ul>
+              <li>A. It lacked any customer awareness</li>
+              <li>B. It had no access to money or resources</li>
+              <li>C. It was too focused on the old model while the rival executed the new one well</li>
+              <li>D. It faced unusually high supplier power from movie studios only</li>
+            </ul>
+            <div class="answer">Correct Answer: C</div>
+            <div class="explanation">Explanation: The Netflix and Blockbuster slides emphasize that the incumbent stayed too committed to the store model, while Netflix moved early into digital delivery and executed effectively. Choice A is false because the chain had strong brand awareness. Choice B is not the issue raised in the slides. Choice D may matter in entertainment generally, but the chapter’s explanation is mainly about slow response and better execution of the disruptive model.</div>
+          </div>
+
+          <div class="quiz-question">
+            <div class="scenario">An online store carries a huge number of niche books and movies that most physical stores would never stock because demand for each one is too small. Even though each niche product sells only a little, the site earns meaningful revenue by offering thousands of these hard-to-find items alongside popular ones.</div>
+            <strong>6. Which concept BEST fits this scenario?</strong>
+            <ul>
+              <li>A. Economies of scale</li>
+              <li>B. The long tail</li>
+              <li>C. Capital intensity</li>
+              <li>D. Same-side exchange benefits</li>
+            </ul>
+            <div class="answer">Correct Answer: B</div>
+            <div class="explanation">Explanation: The long tail describes how digital businesses can profit from selling many niche items that physical stores would not carry. Economies of scale concern falling average costs as output rises, which is not the main idea here. Capital intensity is about the cost of entering a market. Same-side exchange benefits are a network-effects concept, not a retail selection concept.</div>
+          </div>
+
+          <div class="quiz-question">
+            <div class="scenario">A large software company notices that researchers, startup founders, and some of its own engineers are getting excited about a new technology, but senior managers ignore it because current customers are not asking for it yet and profits still look strong. A few years later, competitors built around the new technology begin taking market share.</div>
+            <strong>7. Which action would MOST likely have helped the firm avoid being blindsided?</strong>
+            <ul>
+              <li>A. Focusing only on quarterly profit reports</li>
+              <li>B. Removing short-term blinders and increasing conversations across experimental edges</li>
+              <li>C. Asking only top existing customers what features they want next</li>
+              <li>D. Waiting until the new technology fully replaces the current market</li>
+            </ul>
+            <div class="answer">Correct Answer: B</div>
+            <div class="explanation">Explanation: The chapter’s “improve your radar” advice is to look beyond short-term, bottom-line-focused blinders and increase conversations with researchers, venture capitalists, managers, and technologists. Choices A, C, and D all repeat the habits that make incumbents miss disruption. The best answer is the one that matches the chapter’s specific guidance for noticing potentially disruptive innovations earlier.</div>
+          </div>
+
+          <div class="quiz-question">
+            <div class="scenario">A major finance software company sees a smaller upstart offering a simpler cloud-based tool. Instead of ignoring the shift, the larger company buys the upstart, moves more of its products into the cloud, and adds AI-driven tools that improve the value of its services. Over time, connected services become a major share of its revenue.</div>
+            <strong>8. Which interpretation BEST fits this scenario?</strong>
+            <ul>
+              <li>A. The incumbent protected itself only by raising switching costs</li>
+              <li>B. The incumbent failed to respond to disruption at all</li>
+              <li>C. The incumbent adapted to disruption through acquisition and migration to new technology</li>
+              <li>D. The incumbent survived only because the upstart had weak branding</li>
+            </ul>
+            <div class="answer">Correct Answer: C</div>
+            <div class="explanation">Explanation: The Intuit example in the slides shows an incumbent adapting by acquiring Mint, migrating apps to the cloud, and using AI-driven tools. Choice A is too narrow and misses the broader adaptation strategy. Choice B is the opposite of the story. Choice D is unsupported; the key lesson is that incumbents can respond successfully if they take disruption seriously and act on it.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="source-card" id="sources">
+        <h2>Sources</h2>
+        <ul class="source-list">
+          <li>Course slides: <em>Disruptive Technologies</em>.</li>
+          <li>Examples and discussion prompts involving Netflix, Blockbuster, Intuit, enabling technologies, and the long tail.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
